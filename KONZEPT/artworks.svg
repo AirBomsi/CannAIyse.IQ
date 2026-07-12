@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="grad-amber-glow" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#E8C878" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#D4A843" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#D4A843" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="grad-bud" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#8FB996" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#2D5A3D" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#1A3328" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="grad-bud-shine" cx="35%" cy="30%" r="40%">
+      <stop offset="0%" stop-color="#F5F0E8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F5F0E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grad-smoke" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#F5F0E8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#F5F0E8" stop-opacity="0.6"/>
+    </linearGradient>
+    <radialGradient id="grad-amber-ball" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5F0E8" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#E8C878" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#D4A843" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#D4A843" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hemp-tile-pattern" patternUnits="userSpaceOnUse" width="100" height="100" patternTransform="rotate(45)">
+      <rect width="100" height="100" fill="#0B1411"/>
+      <g stroke="#2D5A3D" stroke-width="0.8" fill="none" opacity="0.35">
+        <line x1="50" y1="0" x2="50" y2="100"/>
+        <line x1="0" y1="50" x2="100" y2="50"/>
+      </g>
+      <g fill="#8FB996" opacity="0.25">
+        <circle cx="25" cy="25" r="2.2"/>
+        <circle cx="75" cy="75" r="2.2"/>
+        <circle cx="75" cy="25" r="1.4"/>
+        <circle cx="25" cy="75" r="1.4"/>
+      </g>
+      <g fill="none" stroke="#2D5A3D" stroke-width="1" opacity="0.4">
+        <path d="M 20 50 Q 25 35 30 50 Q 35 65 40 50"/>
+        <path d="M 60 50 Q 65 35 70 50 Q 75 65 80 50"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="800" fill="#0B1411"/>
+
+  <!-- 1. cannabis-leaf-5 (Hero, 200x200) -->
+  <g id="cannabis-leaf-5" transform="translate(150,200)">
+    <title>cannabis-leaf-5 — 5-Finger Hero Cannabis Leaf</title>
+    <g transform="translate(0,0)">
+      <path d="M 100 180
+               C 92 140, 80 120, 60 100
+               C 40 80, 22 70, 8 70
+               C 14 50, 30 36, 54 34
+               C 70 14, 92 8, 100 8
+               C 108 8, 130 14, 146 34
+               C 170 36, 186 50, 192 70
+               C 178 70, 160 80, 140 100
+               C 120 120, 108 140, 100 180 Z"
+            fill="#2D5A3D" stroke="#8FB996" stroke-width="2"/>
+      <path d="M 100 180 L 100 60" stroke="#1A3328" stroke-width="2.5" fill="none"/>
+      <path d="M 100 130 C 80 120, 60 100, 40 80" stroke="#1A3328" stroke-width="1.5" fill="none"/>
+      <path d="M 100 110 C 120 100, 140 80, 160 60" stroke="#1A3328" stroke-width="1.5" fill="none"/>
+      <path d="M 100 90 C 80 80, 50 70, 20 65" stroke="#1A3328" stroke-width="1.5" fill="none"/>
+      <path d="M 100 90 C 120 80, 150 70, 180 65" stroke="#1A3328" stroke-width="1.5" fill="none"/>
+      <path d="M 100 70 C 80 55, 60 45, 40 40" stroke="#1A3328" stroke-width="1.5" fill="none"/>
+      <path d="M 100 70 C 120 55, 140 45, 160 40" stroke="#1A3328" stroke-width="1.5" fill="none"/>
+      <circle cx="100" cy="100" r="3" fill="#E8C878"/>
+    </g>
+    <text x="100" y="225" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">cannabis-leaf-5</text>
+  </g>
+
+  <!-- 2. cannabis-leaf-7 (detailed, 240x240) -->
+  <g id="cannabis-leaf-7" transform="translate(400,180)">
+    <title>cannabis-leaf-7 — 7-Finger Detailed Cannabis Leaf with Veins</title>
+    <g transform="translate(0,0)">
+      <path d="M 120 220
+               C 110 180, 96 156, 74 134
+               C 52 112, 30 98, 12 96
+               C 18 72, 36 56, 62 54
+               C 80 30, 100 20, 120 20
+               C 140 20, 160 30, 178 54
+               C 204 56, 222 72, 228 96
+               C 210 98, 188 112, 166 134
+               C 144 156, 130 180, 120 220 Z"
+            fill="#2D5A3D" stroke="#8FB996" stroke-width="1.8"/>
+      <g stroke="#0B1411" stroke-width="1.2" fill="none" opacity="0.85">
+        <path d="M 120 220 L 120 40"/>
+        <path d="M 120 170 C 96 160, 70 138, 44 116"/>
+        <path d="M 120 145 C 144 134, 170 114, 196 92"/>
+        <path d="M 120 120 C 100 110, 70 100, 30 96"/>
+        <path d="M 120 120 C 140 110, 170 100, 210 96"/>
+        <path d="M 120 90 C 100 80, 78 70, 52 64"/>
+        <path d="M 120 90 C 140 80, 162 70, 188 64"/>
+        <path d="M 120 60 C 102 50, 86 44, 68 42"/>
+        <path d="M 120 60 C 138 50, 154 44, 172 42"/>
+      </g>
+      <g stroke="#8FB996" stroke-width="0.5" fill="none" opacity="0.6">
+        <path d="M 100 200 C 90 180, 76 168, 64 156"/>
+        <path d="M 140 200 C 150 180, 164 168, 176 156"/>
+        <path d="M 80 160 C 70 148, 58 140, 46 132"/>
+        <path d="M 160 160 C 170 148, 182 140, 194 132"/>
+      </g>
+      <circle cx="120" cy="120" r="3.5" fill="#E8C878"/>
+    </g>
+    <text x="120" y="260" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">cannabis-leaf-7</text>
+  </g>
+
+  <!-- 3. cola-bud (180x180) -->
+  <g id="cola-bud" transform="translate(730,210)">
+    <title>cola-bud — Cannabis Cola with Trichome Shine</title>
+    <g transform="translate(0,0)">
+      <ellipse cx="90" cy="110" rx="68" ry="60" fill="url(#grad-bud)"/>
+      <ellipse cx="90" cy="100" rx="58" ry="50" fill="url(#grad-bud-shine)"/>
+      <g fill="#1A3328">
+        <ellipse cx="60" cy="90" rx="10" ry="14" transform="rotate(-25 60 90)"/>
+        <ellipse cx="90" cy="78" rx="10" ry="14"/>
+        <ellipse cx="120" cy="90" rx="10" ry="14" transform="rotate(25 120 90)"/>
+        <ellipse cx="70" cy="115" rx="9" ry="13" transform="rotate(-10 70 115)"/>
+        <ellipse cx="110" cy="115" rx="9" ry="13" transform="rotate(10 110 115)"/>
+        <ellipse cx="90" cy="125" rx="9" ry="13"/>
+      </g>
+      <g fill="#8FB996" opacity="0.5">
+        <ellipse cx="60" cy="88" rx="3" ry="4" transform="rotate(-25 60 88)"/>
+        <ellipse cx="120" cy="88" rx="3" ry="4" transform="rotate(25 120 88)"/>
+        <ellipse cx="90" cy="76" rx="3" ry="4"/>
+      </g>
+      <g fill="#E8C878" opacity="0.9">
+        <circle cx="55" cy="75" r="1.4"/>
+        <circle cx="75" cy="60" r="1.6"/>
+        <circle cx="100" cy="55" r="1.5"/>
+        <circle cx="125" cy="62" r="1.4"/>
+        <circle cx="140" cy="80" r="1.3"/>
+        <circle cx="60" cy="140" r="1.2"/>
+        <circle cx="95" cy="150" r="1.4"/>
+        <circle cx="130" cy="140" r="1.3"/>
+        <circle cx="80" cy="105" r="1.1"/>
+        <circle cx="110" cy="100" r="1.2"/>
+      </g>
+      <g fill="none" stroke="#8FB996" stroke-width="2" opacity="0.7">
+        <path d="M 30 30 Q 50 20 60 40 Q 70 30 70 50 Q 60 55 50 50 Q 40 55 30 30 Z"/>
+        <path d="M 130 25 Q 150 18 160 38 Q 170 30 168 48 Q 158 52 150 46 Q 140 50 130 25 Z"/>
+        <path d="M 90 18 Q 100 8 110 18 Q 105 30 95 30 Q 88 25 90 18 Z"/>
+      </g>
+    </g>
+    <text x="90" y="205" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">cola-bud</text>
+  </g>
+
+  <!-- 4. trichome (60x60) -->
+  <g id="trichome" transform="translate(1000,270)">
+    <title>trichome — Trichome Crystal Star with Amber Glow</title>
+    <circle cx="30" cy="30" r="26" fill="url(#grad-amber-glow)" opacity="0.55"/>
+    <g transform="translate(30,30)" fill="#E8C878" stroke="#D4A843" stroke-width="0.6">
+      <path d="M 0 -22 L 4 -6 L 0 0 L -4 -6 Z"/>
+      <path d="M 0 22 L 4 6 L 0 0 L -4 6 Z"/>
+      <path d="M 22 0 L 6 4 L 0 0 L 6 -4 Z"/>
+      <path d="M -22 0 L -6 4 L 0 0 L -6 -4 Z"/>
+      <path d="M 15.5 -15.5 L 5 -3 L 0 0 L 3 -5 Z"/>
+      <path d="M -15.5 15.5 L -5 3 L 0 0 L -3 5 Z"/>
+      <path d="M 15.5 15.5 L 3 5 L 0 0 L 5 3 Z"/>
+      <path d="M -15.5 -15.5 L -3 -5 L 0 0 L -5 -3 Z"/>
+    </g>
+    <circle cx="30" cy="30" r="4.5" fill="#F5F0E8"/>
+    <circle cx="30" cy="30" r="2" fill="#E8C878"/>
+    <text x="30" y="100" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">trichome</text>
+  </g>
+
+  <!-- 5. smoke-wisp (200x100) -->
+  <g id="smoke-wisp" transform="translate(120,500)">
+    <title>smoke-wisp — Curved Smoke Cloud, low opacity</title>
+    <g opacity="0.55">
+      <path d="M 10 90
+               C 20 60, 50 80, 60 50
+               C 70 20, 100 30, 110 20
+               C 130 5, 150 25, 160 30
+               C 175 35, 190 25, 195 40
+               C 198 55, 180 70, 165 65
+               C 145 60, 130 80, 110 75
+               C 90 70, 75 90, 50 88
+               C 30 87, 15 100, 10 90 Z"
+            fill="url(#grad-smoke)"/>
+      <path d="M 30 70 C 50 50, 80 60, 100 40 C 120 22, 150 35, 170 30"
+            stroke="#F5F0E8" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <path d="M 40 80 C 60 65, 85 70, 105 55 C 125 40, 150 50, 165 48"
+            stroke="#F5F0E8" stroke-width="1" fill="none" opacity="0.4"/>
+    </g>
+    <text x="100" y="125" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">smoke-wisp</text>
+  </g>
+
+  <!-- 6. mandala-ring (200x200) -->
+  <g id="mandala-ring" transform="translate(400,500)">
+    <title>mandala-ring — Geometric Botanical Mandala Ring</title>
+    <g transform="translate(100,100)">
+      <circle r="90" fill="none" stroke="#8FB996" stroke-width="1.2" opacity="0.4"/>
+      <circle r="70" fill="none" stroke="#8FB996" stroke-width="1" opacity="0.5"/>
+      <circle r="45" fill="none" stroke="#E8C878" stroke-width="0.8" opacity="0.7"/>
+      <circle r="22" fill="#1A3328" stroke="#D4A843" stroke-width="1"/>
+      <circle r="6" fill="#E8C878"/>
+      <g fill="none" stroke="#8FB996" stroke-width="1.4">
+        <g>
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+        <g transform="rotate(45)">
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+        <g transform="rotate(90)">
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+        <g transform="rotate(135)">
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+        <g transform="rotate(180)">
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+        <g transform="rotate(225)">
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+        <g transform="rotate(270)">
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+        <g transform="rotate(315)">
+          <path d="M 0 -90 L 0 -45"/>
+          <circle cx="0" cy="-78" r="5" fill="#2D5A3D"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#E8C878" stroke-width="1" opacity="0.8">
+        <g>
+          <path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/>
+        </g>
+        <g transform="rotate(30)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(60)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(90)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(120)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(150)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(180)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(210)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(240)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(270)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(300)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+        <g transform="rotate(330)"><path d="M 0 -70 Q 8 -55 0 -45 Q -8 -55 0 -70 Z"/></g>
+      </g>
+    </g>
+    <text x="100" y="225" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">mandala-ring</text>
+  </g>
+
+  <!-- 7. hemp-tile (100x100, tileable preview shown larger) -->
+  <g id="hemp-tile" transform="translate(730,500)">
+    <title>hemp-tile — Subtle Rotated Hemp/Hanf Tiling Pattern</title>
+    <g transform="translate(0,0)">
+      <rect width="180" height="120" fill="url(#hemp-tile-pattern)" stroke="#2D5A3D" stroke-width="1"/>
+      <rect x="0" y="0" width="100" height="100" fill="url(#hemp-tile-pattern)" stroke="#E8C878" stroke-width="1.5"/>
+    </g>
+    <text x="90" y="145" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">hemp-tile</text>
+  </g>
+
+  <!-- 8. grow-light (160x160) -->
+  <g id="grow-light" transform="translate(1000,500)">
+    <title>grow-light — Warm Amber Glow Circle with Rays</title>
+    <g transform="translate(80,80)">
+      <g stroke="#D4A843" stroke-width="2" stroke-linecap="round" opacity="0.85">
+        <line x1="0" y1="-72" x2="0" y2="-58"/>
+        <line x1="0" y1="72" x2="0" y2="58"/>
+        <line x1="-72" y1="0" x2="-58" y2="0"/>
+        <line x1="72" y1="0" x2="58" y2="0"/>
+        <line x1="-51" y1="-51" x2="-41" y2="-41"/>
+        <line x1="51" y1="-51" x2="41" y2="-41"/>
+        <line x1="-51" y1="51" x2="-41" y2="41"/>
+        <line x1="51" y1="51" x2="41" y2="41"/>
+        <line x1="-30" y1="-66" x2="-24" y2="-53"/>
+        <line x1="30" y1="-66" x2="24" y2="-53"/>
+        <line x1="-30" y1="66" x2="-24" y2="53"/>
+        <line x1="30" y1="66" x2="24" y2="53"/>
+        <line x1="-66" y1="-30" x2="-53" y2="-24"/>
+        <line x1="66" y1="-30" x2="53" y2="-24"/>
+        <line x1="-66" y1="30" x2="-53" y2="24"/>
+        <line x1="66" y1="30" x2="53" y2="24"/>
+      </g>
+      <circle r="50" fill="url(#grad-amber-ball)" opacity="0.35"/>
+      <circle r="34" fill="url(#grad-amber-ball)"/>
+      <circle r="34" fill="none" stroke="#E8C878" stroke-width="1.2" opacity="0.9"/>
+      <circle r="14" fill="#F5F0E8" opacity="0.85"/>
+    </g>
+    <text x="80" y="185" text-anchor="middle" fill="#F5F0E8" font-family="Georgia, serif" font-size="14">grow-light</text>
+  </g>
+
+  <text x="600" y="60" text-anchor="middle" fill="#E8C878" font-family="Georgia, serif" font-size="28" font-weight="bold">CannAlyse · Artwork Library</text>
+  <text x="600" y="86" text-anchor="middle" fill="#8FB996" font-family="Georgia, serif" font-size="13">Stoner Premium Design System · Reusable SVG Symbols</text>
+  <line x1="100" y1="780" x2="1100" y2="780" stroke="#2D5A3D" stroke-width="1" opacity="0.5"/>
+</svg>

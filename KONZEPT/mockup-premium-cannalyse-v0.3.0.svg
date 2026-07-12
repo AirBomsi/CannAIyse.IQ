@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1180" viewBox="0 0 1720 1180" font-family="'Segoe UI','Inter',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F1A15"/>
+      <stop offset="0.55" stop-color="#0C1611"/>
+      <stop offset="1" stop-color="#08100C"/>
+    </linearGradient>
+    <linearGradient id="sidebar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2B24"/>
+      <stop offset="1" stop-color="#122019"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#1A2F26" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#15261F" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#0F1E18" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E8C04A"/>
+      <stop offset="1" stop-color="#C9A227"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3D9B6E"/>
+      <stop offset="1" stop-color="#2D5A3D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#C9A227" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#C9A227" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cardHi" cx="0.2" cy="0" r="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#FFFFFF" opacity="0.05"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+
+    <!-- ===== CANNABIS-SPEZIFISCHE KUNST ===== -->
+    <g id="canna" fill="none" stroke="#8FB996" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path id="cpetal" d="M0,0 C-5,-7 -7,-16 -6,-24 C-9,-26 -8,-30 -5,-31 C-3,-35 3,-35 5,-31 C8,-30 9,-26 6,-24 C7,-16 5,-7 0,0 Z"/>
+      <use href="#cpetal"/>
+      <use href="#cpetal" transform="rotate(33)"/>
+      <use href="#cpetal" transform="rotate(-33)"/>
+      <use href="#cpetal" transform="rotate(66)"/>
+      <use href="#cpetal" transform="rotate(-66)"/>
+      <line x1="0" y1="0" x2="0" y2="-30"/>
+    </g>
+    <g id="bud" fill="none" stroke="#8FB996" stroke-width="2" stroke-linejoin="round">
+      <path d="M14 42 C1 38 -1 22 8 13 C12 9 20 9 24 13 C33 22 31 38 18 42 Z"/>
+      <path d="M14 42 C10 31 12 20 16 13 M16 42 C22 31 19 22 16 13 M16 13 C13 20 14 31 16 42"/>
+      <path d="M8 18 C5 16 4 13 6 11 M24 18 C27 16 28 13 26 11"/>
+      <use href="#canna" transform="translate(16,16) scale(0.26)"/>
+    </g>
+    <g id="trich">
+      <path d="M0,-9 L2,-2 L9,0 L2,2 L0,9 L-2,2 L-9,0 L-2,-2 Z" fill="#C9A227" opacity="0.9"/>
+      <circle cx="0" cy="0" r="1.4" fill="#F4F6F3"/>
+    </g>
+    <g id="wm">
+      <use href="#canna" transform="scale(6)" opacity="0.05" stroke="#8FB996"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1720" height="1180" fill="url(#bg)"/>
+  <rect width="1720" height="1180" fill="url(#dots)"/>
+  <use href="#wm" transform="translate(150,560)"/>
+  <use href="#wm" transform="translate(1480,180)"/>
+  <use href="#wm" transform="translate(900,1040)"/>
+  <circle cx="250" cy="120" r="220" fill="url(#glow)" opacity="0.5"/>
+  <circle cx="1500" cy="1060" r="260" fill="#2D5A3D" opacity="0.10" filter="url(#soft)"/>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <rect x="0" y="0" width="280" height="1180" fill="url(#sidebar)"/>
+  <rect x="0" y="0" width="4" height="1180" fill="url(#amber)"/>
+  <g transform="translate(40,46)">
+    <rect width="52" height="52" rx="14" fill="#1A3328" stroke="#C9A227" stroke-width="1.5"/>
+    <use href="#canna" transform="translate(26,40) scale(0.62)"/>
+  </g>
+  <text x="104" y="66" font-size="20" font-weight="700" fill="#F4F6F3">CannAlyse<tspan fill="#8FB996" font-size="13"> v0.3.0</tspan></text>
+  <text x="104" y="84" font-size="11" fill="#5A6B63" letter-spacing="2">BOTANICAL LAB</text>
+
+  <g font-size="14" fill="#AEC4B8">
+    <g transform="translate(24,140)">
+      <rect width="232" height="46" rx="12" fill="#2D5A3D"/>
+      <rect x="0" width="4" height="46" rx="2" fill="#C9A227"/>
+      <use href="#canna" transform="translate(32,38) scale(0.55)"/>
+      <text x="52" y="28" fill="#FFFFFF" font-weight="600">Dashboard</text>
+    </g>
+    <g transform="translate(24,196)" fill="#9DB3A8">
+      <rect width="232" height="46" rx="12" fill="#16271F"/>
+      <use href="#bud" transform="translate(32,6) scale(0.62)"/>
+      <text x="52" y="28">Analyse &amp; Scan</text>
+    </g>
+    <g transform="translate(24,252)" fill="#9DB3A8">
+      <rect width="232" height="46" rx="12" fill="#16271F"/>
+      <use href="#canna" transform="translate(32,38) scale(0.5)"/>
+      <text x="52" y="28">Planung</text>
+    </g>
+    <g transform="translate(24,308)" fill="#9DB3A8">
+      <rect width="232" height="46" rx="12" fill="#16271F"/>
+      <use href="#bud" transform="translate(32,6) scale(0.6)"/>
+      <text x="52" y="28" fill="#9DB3A8">Wissen / CannaBible</text>
+    </g>
+    <g transform="translate(24,364)" fill="#9DB3A8">
+      <rect width="232" height="46" rx="12" fill="#16271F"/>
+      <use href="#canna" transform="translate(32,38) scale(0.5)"/>
+      <text x="52" y="28">Berichte</text>
+    </g>
+    <g transform="translate(24,420)" fill="#9DB3A8">
+      <rect width="232" height="46" rx="12" fill="#16271F"/>
+      <use href="#bud" transform="translate(32,6) scale(0.58)"/>
+      <text x="52" y="28">Einstellungen</text>
+    </g>
+  </g>
+
+  <g transform="translate(24,1090)">
+    <rect width="232" height="40" rx="20" fill="#10201A" stroke="#3D9B6E" stroke-width="1"/>
+    <circle cx="24" cy="20" r="5" fill="#3D9B6E"/>
+    <text x="40" y="25" font-size="12" fill="#8FB996">100% lokal • Privatsphäre zuerst</text>
+  </g>
+
+  <!-- ===================== CONTENT ===================== -->
+  <!-- Top utility bar -->
+  <g transform="translate(312,36)">
+    <rect width="1380" height="48" rx="14" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="16" y="10" width="372" height="28" rx="14" fill="#10201A" stroke="#2D5A3D"/>
+    <circle cx="36" cy="24" r="7" fill="none" stroke="#8FB996" stroke-width="2"/>
+    <line x1="41" y1="29" x2="46" y2="34" stroke="#8FB996" stroke-width="2" stroke-linecap="round"/>
+    <text x="58" y="28" font-size="12" fill="#8FB996">Suchen in Pflanzen, Berichten, Wissen…</text>
+    <rect x="924" y="10" width="156" height="28" rx="14" fill="#2D5A3D"/>
+    <circle cx="946" cy="24" r="5" fill="#C9A227"><animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/></circle>
+    <text x="960" y="28" font-size="12" font-weight="600" fill="#FFFFFF">KI: Auto</text>
+    <rect x="1096" y="10" width="172" height="28" rx="14" fill="#10201A" stroke="#3D9B6E"/>
+    <circle cx="1116" cy="24" r="5" fill="#3D9B6E"/>
+    <text x="1130" y="28" font-size="12" fill="#8FB996">100% lokal</text>
+    <rect x="1284" y="10" width="80" height="28" rx="14" fill="#16271F" stroke="#2D5A3D"/>
+    <use href="#canna" transform="translate(1304,30) scale(0.34)"/>
+    <text x="1318" y="28" font-size="12" fill="#AEC4B8">v0.3.0</text>
+  </g>
+  <g transform="translate(312,100)">
+    <text x="0" y="6" font-size="13" fill="#5A6B63" letter-spacing="1">FINAL COUNTDOWN • PREMIUM MOCKUP D2 (cannabis-art · feinschliff)</text>
+
+    <!-- ~~~~~~~~~~ VIEW 1: DASHBOARD (Bento) ~~~~~~~~~~ -->
+    <g transform="translate(0,28)">
+      <text x="0" y="0" font-size="24" font-weight="700" fill="#F4F6F3">Dashboard</text>
+      <rect x="2" y="12" width="64" height="3" rx="1.5" fill="url(#amber)"/>
+      <text x="0" y="22" font-size="12" fill="#8FB996">Schnellstatus deines Grow-Rooms</text>
+
+      <g transform="translate(0,40)">
+        <rect width="300" height="200" rx="18" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="300" height="200" rx="18" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">Pflanzen-Wohlbefinden</text>
+        <g transform="translate(86,118)">
+          <circle r="56" fill="none" stroke="#1E3329" stroke-width="14"/>
+          <circle r="56" fill="none" stroke="url(#green)" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="273" stroke-dashoffset="60" transform="rotate(-90)"/>
+          <text x="0" y="6" font-size="26" font-weight="700" fill="#F4F6F3" text-anchor="middle">78%</text>
+        </g>
+        <text x="180" y="100" font-size="12" fill="#AEC4B8">Ø 3 Pflanzen</text>
+        <text x="180" y="120" font-size="12" fill="#C9A227">2 erntereif</text>
+        <text x="180" y="140" font-size="12" fill="#8FB996">1 Erinnerung</text>
+        <use href="#trich" transform="translate(250,170) scale(0.9)"/>
+        <use href="#trich" transform="translate(264,156) scale(0.6)"/>
+      </g>
+
+      <g transform="translate(312,40)">
+        <rect width="380" height="200" rx="18" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="380" height="200" rx="18" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">Ernte-Timeline (nächste 14 Tage)</text>
+        <line x1="24" y1="150" x2="356" y2="150" stroke="#1E3329" stroke-width="2"/>
+        <circle cx="90" cy="150" r="7" fill="#C9A227"/>
+        <text x="78" y="138" font-size="11" fill="#F4F6F3">+6T</text>
+        <circle cx="200" cy="150" r="7" fill="#3D9B6E"/>
+        <text x="188" y="138" font-size="11" fill="#F4F6F3">+10T</text>
+        <circle cx="300" cy="150" r="7" fill="#8FB996"/>
+        <text x="288" y="138" font-size="11" fill="#F4F6F3">+14T</text>
+        <text x="24" y="180" font-size="11" fill="#AEC4B8">Blue Dream • OG Kush • Northern Lights</text>
+      </g>
+
+      <g transform="translate(0,256)">
+        <rect width="224" height="150" rx="16" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="224" height="150" rx="16" fill="url(#cardHi)"/>
+        <use href="#canna" transform="translate(34,42) scale(0.5)"/>
+        <text x="56" y="30" font-size="14" font-weight="600" fill="#F4F6F3">Blue Dream</text>
+        <circle cx="40" cy="92" r="30" fill="none" stroke="#1E3329" stroke-width="9"/>
+        <circle cx="40" cy="92" r="30" fill="none" stroke="url(#amber)" stroke-width="9" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="56" transform="rotate(-90 40 92)"/>
+        <text x="40" y="98" font-size="12" fill="#F4F6F3" text-anchor="middle">70%</text>
+        <text x="90" y="80" font-size="11" fill="#8FB996">THC 19%</text>
+        <text x="90" y="100" font-size="11" fill="#C9A227">Ernte +6T</text>
+      </g>
+      <g transform="translate(238,256)">
+        <rect width="224" height="150" rx="16" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="224" height="150" rx="16" fill="url(#cardHi)"/>
+        <use href="#canna" transform="translate(34,42) scale(0.5)"/>
+        <text x="56" y="30" font-size="14" font-weight="600" fill="#F4F6F3">OG Kush</text>
+        <circle cx="40" cy="92" r="30" fill="none" stroke="#1E3329" stroke-width="9"/>
+        <circle cx="40" cy="92" r="30" fill="none" stroke="url(#green)" stroke-width="9" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="84" transform="rotate(-90 40 92)"/>
+        <text x="40" y="98" font-size="12" fill="#F4F6F3" text-anchor="middle">55%</text>
+        <text x="90" y="80" font-size="11" fill="#8FB996">THC 22%</text>
+        <text x="90" y="100" font-size="11" fill="#C9A227">Ernte +10T</text>
+      </g>
+      <g transform="translate(476,256)">
+        <rect width="216" height="150" rx="16" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="216" height="150" rx="16" fill="url(#cardHi)"/>
+        <use href="#canna" transform="translate(34,42) scale(0.5)"/>
+        <text x="56" y="30" font-size="14" font-weight="600" fill="#F4F6F3">NL #1</text>
+        <circle cx="40" cy="92" r="30" fill="none" stroke="#1E3329" stroke-width="9"/>
+        <circle cx="40" cy="92" r="30" fill="none" stroke="#8FB996" stroke-width="9" stroke-linecap="round" stroke-dasharray="188" stroke-dashoffset="120" transform="rotate(-90 40 92)"/>
+        <text x="40" y="98" font-size="12" fill="#F4F6F3" text-anchor="middle">36%</text>
+        <text x="90" y="80" font-size="11" fill="#8FB996">THC 16%</text>
+        <text x="90" y="100" font-size="11" fill="#C9A227">Ernte +14T</text>
+      </g>
+    </g>
+
+    <!-- ~~~~~~~~~~ VIEW 2: ANALYSE & SCAN ~~~~~~~~~~ -->
+    <g transform="translate(820,28)">
+      <text x="0" y="0" font-size="24" font-weight="700" fill="#F4F6F3">Analyse &amp; Scan</text>
+      <rect x="2" y="12" width="120" height="3" rx="1.5" fill="url(#amber)"/>
+      <text x="0" y="22" font-size="12" fill="#8FB996">Lokale KI · Bild → Trichom-Profil</text>
+
+      <g transform="translate(0,40)">
+        <rect width="560" height="56" rx="14" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="560" height="56" rx="14" fill="url(#cardHi)"/>
+        <text x="18" y="24" font-size="12" fill="#8FB996">KI-Modus</text>
+        <rect x="110" y="14" width="120" height="30" rx="15" fill="#2D5A3D"/>
+        <text x="170" y="34" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">Auto</text>
+        <rect x="238" y="14" width="150" height="30" rx="15" fill="#16271F"/>
+        <text x="313" y="34" font-size="13" fill="#AEC4B8" text-anchor="middle">OllamaOnly</text>
+        <rect x="396" y="14" width="150" height="30" rx="15" fill="#16271F"/>
+        <text x="471" y="34" font-size="13" fill="#AEC4B8" text-anchor="middle">Simulation</text>
+      </g>
+
+      <g transform="translate(0,108)">
+        <rect width="560" height="190" rx="18" fill="#10201A" stroke="#2D5A3D" stroke-width="1.5" stroke-dasharray="8 6"/>
+        <use href="#bud" transform="translate(280,30) scale(1.5)" opacity="0.55"/>
+        <text x="280" y="150" font-size="15" fill="#F4F6F3" text-anchor="middle">Bild hierher ziehen oder</text>
+        <rect x="200" y="166" width="160" height="34" rx="17" fill="url(#amber)"/>
+        <text x="280" y="188" font-size="13" font-weight="700" fill="#0F1A15" text-anchor="middle">Datei wählen</text>
+      </g>
+
+      <g transform="translate(0,316)">
+        <rect width="560" height="92" rx="16" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="560" height="92" rx="16" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">LIVE Trichom-Scan (Beta)</text>
+        <circle cx="22" cy="22" r="4" fill="#C9A227"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+        <g transform="translate(64,58)">
+          <circle r="22" fill="none" stroke="#1E3329" stroke-width="7"/>
+          <circle r="22" fill="none" stroke="url(#amber)" stroke-width="7" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="41" transform="rotate(-90)"/>
+        </g>
+        <text x="100" y="54" font-size="12" fill="#F4F6F3">55% milchig · 18% bernstein</text>
+        <text x="100" y="74" font-size="12" fill="#C9A227">Ernte in ~4 Tagen</text>
+        <use href="#trich" transform="translate(500,40) scale(1.1)"/>
+        <use href="#trich" transform="translate(520,64) scale(0.7)"/>
+        <use href="#trich" transform="translate(484,72) scale(0.6)"/>
+      </g>
+    </g>
+
+    <!-- ~~~~~~~~~~ VIEW 3: PLANUNG ~~~~~~~~~~ -->
+    <g transform="translate(0,432)">
+      <text x="0" y="0" font-size="24" font-weight="700" fill="#F4F6F3">Planung</text>
+      <rect x="2" y="12" width="64" height="3" rx="1.5" fill="url(#amber)"/>
+      <text x="0" y="22" font-size="12" fill="#8FB996">Multi-Plant Board &amp; Erinnerungen</text>
+      <g transform="translate(0,40)">
+        <rect width="300" height="250" rx="18" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="300" height="250" rx="18" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">Pflanzen-Board</text>
+        <g font-size="12" fill="#AEC4B8">
+          <text x="20" y="62">Blue Dream</text><rect x="180" y="52" width="100" height="8" rx="4" fill="#1E3329"/><rect x="180" y="52" width="70" height="8" rx="4" fill="url(#amber)"/>
+          <text x="20" y="102">OG Kush</text><rect x="180" y="92" width="100" height="8" rx="4" fill="#1E3329"/><rect x="180" y="92" width="55" height="8" rx="4" fill="url(#green)"/>
+          <text x="20" y="142">Northern Lights</text><rect x="180" y="132" width="100" height="8" rx="4" fill="#1E3329"/><rect x="180" y="132" width="36" height="8" rx="4" fill="#8FB996"/>
+          <text x="20" y="182">Gelato</text><rect x="180" y="172" width="100" height="8" rx="4" fill="#1E3329"/><rect x="180" y="172" width="82" height="8" rx="4" fill="url(#amber)"/>
+        </g>
+        <use href="#canna" transform="translate(150,212) scale(0.45)"/>
+      </g>
+      <g transform="translate(312,40)">
+        <rect width="380" height="250" rx="18" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="380" height="250" rx="18" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">Aktive Erinnerungen</text>
+        <g font-size="12" fill="#AEC4B8">
+          <rect x="20" y="44" width="340" height="40" rx="10" fill="#16271F"/>
+          <circle cx="40" cy="64" r="6" fill="#C9A227"/>
+          <text x="56" y="69">Trichom-Scan fällig · Blue Dream</text>
+          <rect x="20" y="94" width="340" height="40" rx="10" fill="#16271F"/>
+          <circle cx="40" cy="114" r="6" fill="#3D9B6E"/>
+          <text x="56" y="119">Ernte-Erinnerung · +6 Tage</text>
+          <rect x="20" y="144" width="340" height="40" rx="10" fill="#16271F"/>
+          <circle cx="40" cy="164" r="6" fill="#8FB996"/>
+          <text x="56" y="169">Dünger-Plan · OG Kush</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ~~~~~~~~~~ VIEW 4: WISSEN / CANNABIBLE ~~~~~~~~~~ -->
+    <g transform="translate(820,432)">
+      <text x="0" y="0" font-size="24" font-weight="700" fill="#F4F6F3">Wissen / CannaBible</text>
+      <rect x="2" y="12" width="176" height="3" rx="1.5" fill="url(#amber)"/>
+      <text x="0" y="22" font-size="12" fill="#8FB996">Lokale Strain-Datenbank</text>
+      <g transform="translate(0,40)">
+        <rect width="560" height="44" rx="12" fill="#10201A" stroke="#2D5A3D" stroke-width="1"/>
+        <circle cx="28" cy="22" r="9" fill="none" stroke="#8FB996" stroke-width="2"/>
+        <line x1="34" y1="28" x2="40" y2="34" stroke="#8FB996" stroke-width="2" stroke-linecap="round"/>
+        <text x="54" y="27" font-size="12" fill="#8FB996">Strain, Symptom oder Terpen suchen…</text>
+      </g>
+      <g transform="translate(0,96)">
+        <rect width="176" height="190" rx="14" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="176" height="190" rx="14" fill="url(#cardHi)"/>
+        <use href="#bud" transform="translate(88,18) scale(1.15)"/>
+        <text x="18" y="108" font-size="14" font-weight="600" fill="#F4F6F3">Blue Dream</text>
+        <text x="18" y="130" font-size="11" fill="#8FB996">Sativa-dominant</text>
+        <text x="18" y="150" font-size="11" fill="#C9A227">THC 17-24%</text>
+        <text x="18" y="176" font-size="11" fill="#AEC4B8">Euphorie · Kreativ</text>
+      </g>
+      <g transform="translate(192,96)">
+        <rect width="176" height="190" rx="14" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="176" height="190" rx="14" fill="url(#cardHi)"/>
+        <use href="#bud" transform="translate(88,18) scale(1.15)"/>
+        <text x="18" y="108" font-size="14" font-weight="600" fill="#F4F6F3">OG Kush</text>
+        <text x="18" y="130" font-size="11" fill="#8FB996">Indica-dominant</text>
+        <text x="18" y="150" font-size="11" fill="#C9A227">THC 19-26%</text>
+        <text x="18" y="176" font-size="11" fill="#AEC4B8">Entspannung · Schlaf</text>
+      </g>
+      <g transform="translate(384,96)">
+        <rect width="176" height="190" rx="14" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="176" height="190" rx="14" fill="url(#cardHi)"/>
+        <use href="#bud" transform="translate(88,18) scale(1.15)"/>
+        <text x="18" y="108" font-size="14" font-weight="600" fill="#F4F6F3">Gelato</text>
+        <text x="18" y="130" font-size="11" fill="#8FB996">Hybrid</text>
+        <text x="18" y="150" font-size="11" fill="#C9A227">THC 20-25%</text>
+        <text x="18" y="176" font-size="11" fill="#AEC4B8">Creme · Beeren</text>
+      </g>
+    </g>
+
+    <!-- ~~~~~~~~~~ VIEW 5: BERICHTE ~~~~~~~~~~ -->
+    <g transform="translate(0,730)">
+      <text x="0" y="0" font-size="24" font-weight="700" fill="#F4F6F3">Berichte</text>
+      <rect x="2" y="12" width="64" height="3" rx="1.5" fill="url(#amber)"/>
+      <text x="0" y="22" font-size="12" fill="#8FB996">Analyse-Verlauf &amp; Export</text>
+      <g transform="translate(0,40)">
+        <rect width="300" height="170" rx="18" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="300" height="170" rx="18" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">Letzte Berichte</text>
+        <g font-size="12" fill="#AEC4B8">
+          <use href="#canna" transform="translate(20,52) scale(0.32)"/>
+          <text x="34" y="58">Scan #42 · Blue Dream</text>
+          <use href="#canna" transform="translate(20,78) scale(0.32)"/>
+          <text x="34" y="84">Scan #41 · OG Kush</text>
+          <use href="#canna" transform="translate(20,104) scale(0.32)"/>
+          <text x="34" y="110">Scan #40 · Northern L.</text>
+          <use href="#canna" transform="translate(20,130) scale(0.32)"/>
+          <text x="34" y="136">Scan #39 · Gelato</text>
+        </g>
+      </g>
+      <g transform="translate(312,40)">
+        <rect width="380" height="170" rx="18" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="380" height="170" rx="18" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">Export</text>
+        <rect x="20" y="52" width="160" height="36" rx="18" fill="url(#green)"/>
+        <text x="100" y="75" font-size="13" font-weight="700" fill="#0F1A15" text-anchor="middle">PDF</text>
+        <rect x="196" y="52" width="160" height="36" rx="18" fill="#16271F" stroke="#2D5A3D"/>
+        <text x="276" y="75" font-size="13" fill="#AEC4B8" text-anchor="middle">JSON</text>
+      </g>
+    </g>
+
+    <!-- ~~~~~~~~~~ VIEW 6: EINSTELLUNGEN ~~~~~~~~~~ -->
+    <g transform="translate(820,730)">
+      <text x="0" y="0" font-size="24" font-weight="700" fill="#F4F6F3">Einstellungen</text>
+      <rect x="2" y="12" width="104" height="3" rx="1.5" fill="url(#amber)"/>
+      <text x="0" y="22" font-size="12" fill="#8FB996">KI-Modus, Ollama &amp; Datenschutz</text>
+      <g transform="translate(0,40)">
+        <rect width="560" height="120" rx="16" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="560" height="120" rx="16" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">KI-Modus</text>
+        <g font-size="13" fill="#F4F6F3">
+          <circle cx="30" cy="56" r="9" fill="#C9A227"/><circle cx="30" cy="56" r="4" fill="#0F1A15"/><text x="48" y="61">Auto — Ollama wenn erreichbar, sonst Simulation</text>
+          <circle cx="30" cy="92" r="9" fill="#16271F" stroke="#8FB996" stroke-width="2"/><text x="48" y="97">OllamaOnly — nur echte KI, kein Fallback</text>
+          <circle cx="30" cy="120" r="9" fill="#16271F" stroke="#8FB996" stroke-width="2"/><text x="48" y="125">SimulationOnly — 100% lokal, kein Netzwerk</text>
+        </g>
+      </g>
+      <g transform="translate(0,170)">
+        <rect width="560" height="100" rx="16" fill="url(#card)" stroke="#2A4034" stroke-width="1" filter="url(#shadow)"/>
+        <rect width="560" height="100" rx="16" fill="url(#cardHi)"/>
+        <text x="20" y="28" font-size="13" fill="#8FB996">Ollama-Host</text>
+        <rect x="20" y="42" width="340" height="34" rx="10" fill="#10201A" stroke="#2D5A3D"/>
+        <text x="34" y="64" font-size="12" fill="#AEC4B8">http://localhost:11434</text>
+        <rect x="372" y="42" width="168" height="34" rx="10" fill="#16271F" stroke="#2D5A3D"/>
+        <text x="456" y="64" font-size="12" fill="#AEC4B8" text-anchor="middle">Verbinden</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="amberG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C878"/>
+      <stop offset="100%" stop-color="#D4A843"/>
+    </linearGradient>
+    <linearGradient id="greenG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3D9B6E"/>
+      <stop offset="100%" stop-color="#1E3A2B"/>
+    </linearGradient>
+    <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4A843" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#D4A843" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background glow -->
+  <circle cx="100" cy="100" r="90" fill="url(#glowG)" filter="url(#softGlow)" opacity="0.4"/>
+
+  <!-- Cannabis leaf - 5 finger, geometric -->
+  <g transform="translate(100, 100) scale(0.7)" fill="none" stroke="url(#greenG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Center leaflet -->
+    <path d="M0,0 C-8,-8 -12,-20 -6,-32 C-4,-36 4,-36 6,-32 C12,-20 8,-8 0,0 Z"/>
+    <!-- Right upper -->
+    <path d="M0,0 C10,-10 20,-22 14,-34 C16,-38 6,-38 4,-34 C-2,-22 6,-10 0,0 Z" transform="rotate(30)"/>
+    <!-- Right lower -->
+    <path d="M0,0 C12,-6 22,-10 16,-22 C18,-26 8,-26 6,-22 C2,-10 6,-6 0,0 Z" transform="rotate(60)"/>
+    <!-- Left upper -->
+    <path d="M0,0 C-10,-10 -20,-22 -14,-34 C-16,-38 -6,-38 -4,-34 C2,-22 -6,-10 0,0 Z" transform="rotate(-30)"/>
+    <!-- Left lower -->
+    <path d="M0,0 C-12,-6 -22,-10 -16,-22 C-18,-26 -8,-26 -6,-22 C-2,-10 -6,-6 0,0 Z" transform="rotate(-60)"/>
+    <!-- Stem -->
+    <line x1="0" y1="0" x2="0" y2="20" stroke="url(#greenG)" stroke-width="4"/>
+  </g>
+
+  <!-- "CA" monogram in center -->
+  <g transform="translate(100, 100)">
+    <text x="0" y="6" font-family="Segoe UI, Inter, sans-serif" font-size="32" font-weight="700" fill="url(#amberG)" text-anchor="middle" letter-spacing="2">CA</text>
+  </g>
+
+  <!-- Accent dot on center leaflet tip -->
+  <circle cx="100" cy="30" r="3" fill="url(#amberG)" filter="url(#softGlow)"/>
+</svg>
