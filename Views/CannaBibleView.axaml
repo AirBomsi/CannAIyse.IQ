@@ -1,0 +1,121 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="CannAlyse.Client.Views.CannaBibleView">
+  <Grid>
+    <Border Background="{StaticResource Brush.VelvetTexture}" />
+    
+    <Border Background="{StaticResource Brush.VelvetDark}" HorizontalAlignment="Left" VerticalAlignment="Top" Width="300" Height="800" Opacity="0.8">
+      <StackPanel Spacing="8" Margin="16">
+        <!-- Wooden Sidebar Style (IMG_06) -->
+        <Border Classes="premium-card" Background="{StaticResource Brush.VelvetMid}" BorderBrush="{StaticResource Brush.Gold}" BorderThickness="0,0,2,0">
+          <StackPanel Spacing="12">
+            <TextBlock Text="CANNABIBLE" Classes="section-header" Foreground="{StaticResource Brush.Gold}" FontSize="14" LetterSpacing="1.2"/>
+            
+            <StackPanel Spacing="4">
+              <Button Classes="premium-ghost" Content="Alle Strains (20)" HorizontalAlignment="Stretch" Click="OnBrowseStrainsClick"/>
+              <Button Classes="premium-ghost" Content="Alle Symptome (15)" HorizontalAlignment="Stretch" Click="OnBrowseSymptomsClick"/>
+              <Button Classes="premium-ghost" Content="Zufälliger Tipp" HorizontalAlignment="Stretch" Click="OnRandomTipClick"/>
+            </StackPanel>
+
+            <Border Classes="premium-divider-gold" Margin="0,8"/>
+            
+            <TextBlock Text="KATEGORIEN" Classes="caption" Foreground="{StaticResource Brush.Gold}" FontSize="10" LetterSpacing="1"/>
+            <StackPanel Spacing="2">
+              <Button Classes="premium-ghost" Content="Hybride" HorizontalAlignment="Stretch"/>
+              <Button Classes="premium-ghost" Content="Indica" HorizontalAlignment="Stretch"/>
+              <Button Classes="premium-ghost" Content="Sativa" HorizontalAlignment="Stretch"/>
+              <Button Classes="premium-ghost" Content="Autoflower" HorizontalAlignment="Stretch"/>
+              <Button Classes="premium-ghost" Content="CBD-reich" HorizontalAlignment="Stretch"/>
+            </StackPanel>
+            
+            <Border Classes="premium-divider" Margin="0,16,0,8"/>
+            
+            <TextBlock Text="WISSEN IST KULTIVIERUNG" Classes="caption" Foreground="{StaticResource Brush.TextMuted}" FontStyle="Italic" TextAlignment="Center" FontSize="10" Margin="0,24,0,0"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Border>
+
+    <Border Margin="320,24,24,24">
+        <StackPanel Spacing="24">
+          <!-- Header -->
+          <Border Classes="premium-card-elevated premium-accent-left">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="page-title" Text="Wissen / CannaBible"/>
+              <TextBlock Classes="page-subtitle"
+                         Text="Zentrale lokale Wissensdatenbank: 20 Strains â€¢ 15 Symptome mit prÃ¤zisen Kriterien, Causes  Fixes. Multi-Kriterien-Score (â‰¥3 nÃ¶tig). 100% privat, keine Netzwerkpflicht."/>
+            </StackPanel>
+          </Border>
+
+          <!-- Search + Multi-Criteria (IMG_06) -->
+          <Border Classes="premium-card-elevated premium-accent-left">
+            <StackPanel Spacing="16">
+              <TextBlock Classes="section-header" Text="Suche  Multi-Kriterien-Logik"/>
+              <TextBox x:Name="SearchBox" Classes="premium" PlaceholderText="Suche: z.B. 'OG Kush' oder 'yellow leaves THC 18% milchig'"
+                       KeyUp="OnSearchKeyUp" ToolTip.Tip="Freitext + Kriterien. Strain-Name oder Symptome fÃ¼r direkten Lookup."/>
+
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <StackPanel VerticalAlignment="Center" Spacing="4">
+                  <TextBlock Text="Alter (Wochen):" Classes="caption"/>
+                  <NumericUpDown x:Name="CritAge" Value="6" Width="80" Minimum="1" Classes="premium"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center" Spacing="4">
+                  <TextBlock Text="THC %:" Classes="caption"/>
+                  <NumericUpDown x:Name="CritThc" Value="18" Width="80" Minimum="0" Classes="premium"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center" Spacing="4">
+                  <TextBlock Text="Trichome %:" Classes="caption"/>
+                  <NumericUpDown x:Name="CritTrich" Value="60" Width="80" Minimum="0" Classes="premium"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center" Spacing="4">
+                  <TextBlock Text="Geschlecht:" Classes="caption"/>
+                  <ComboBox x:Name="CritGender" Width="120" SelectedIndex="0" Classes="premium">
+                    <ComboBoxItem Content="weiblich"/>
+                    <ComboBoxItem Content="mÃ¤nnlich"/>
+                  </ComboBox>
+                </StackPanel>
+              </StackPanel>
+             
+             <StackPanel Orientation="Horizontal" Spacing="12">
+               <TextBlock Text="Symptome (komma-getrennt):" VerticalAlignment="Center" Classes="caption"/>
+               <TextBox x:Name="SymptomBox" Width="280" Classes="premium" PlaceholderText="z.B. yellow_leaves, slow_growth"
+                        ToolTip.Tip="Symptome fÃ¼r stÃ¤rkere Korroboration. ErhÃ¶ht den Evidenz-Score."/>
+             </StackPanel>
+             
+             <StackPanel Orientation="Horizontal" Spacing="10">
+               <Button Classes="premium" Content="Abgleichen (Multi-Kriterien)" Click="OnSearchClick"
+                       ToolTip.Tip="FÃ¼hrt vollen lokalen Multi-Kriterien-Abgleich mit Score aus."/>
+               <Button Classes="premium-secondary" Content="Lookup" Click="OnLookupClick"
+                       ToolTip.Tip="Direkter Lookup nach Name (Strain/Symptom)."/>
+             </StackPanel>
+           </StackPanel>
+         </Border>
+
+         <!-- Results -->
+         <TextBlock Classes="section-header" Text="Ergebnisse (lokal)"/>
+         <Border Classes="premium-card-elevated premium-accent-left" MinHeight="200">
+           <TextBlock x:Name="ResultText"
+                      Text="Ergebnisse erscheinen hier. Multi-Kriterien-Score: â‰¥3 Kriterien â†’ probabilistische Strain-/Ursachen-Empfehlungen."
+                      TextWrapping="Wrap" FontFamily="{StaticResource Font.CleanSans}" FontSize="13" LineHeight="1.6"/>
+         </Border>
+           
+         <TextBlock Classes="privacy-note"
+                    Text="Privat: Alle CannaBible-Daten (Strains, Symptoms, Fixes) sind lokal im Speicher. Keine Cloud. Mehr Kriterien = hÃ¶here Sicherheit."
+                    TextWrapping="Wrap"/>
+
+         <!-- App-Plan Editor -->
+         <TextBlock Classes="section-header" Text="App-Plan (editierbar)"/>
+         <Border Classes="premium-card premium-accent-left">
+           <StackPanel Spacing="12">
+             <TextBox x:Name="PlanEditor" Classes="premium" TextWrapping="Wrap" Height="220" AcceptsReturn="True"
+                      ToolTip.Tip="Hier den Plan oder Notizen bearbeiten. Speichern persistiert lokal."/>
+             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+               <Button Classes="premium" Content="Plan speichern (lokal)" Click="OnSavePlanClick" Width="220"/>
+             </StackPanel>
+             <TextBlock x:Name="PlanStatus" Classes="caption" HorizontalAlignment="Right"/>
+           </StackPanel>
+         </Border>
+       </StackPanel>
+     </Border>
+   </Grid>
+ </UserControl>

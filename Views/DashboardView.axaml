@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="CannAlyse.Client.Views.DashboardView">
+  <Grid>
+    <!-- Velvet Texture Background -->
+    <Border Background="{StaticResource Brush.VelvetTexture}" />
+
+    <!-- subtle background artwork (gold tinted) -->
+    <Image Source="/design/artworks.svg" 
+           Opacity="0.03" 
+           HorizontalAlignment="Right" 
+           VerticalAlignment="Bottom" 
+           Width="400" 
+           Stretch="Uniform" 
+           IsHitTestVisible="False">
+      <Image.RenderTransform>
+        <TransformGroup>
+          <ScaleTransform ScaleX="1" ScaleY="1"/>
+        </TransformGroup>
+      </Image.RenderTransform>
+    </Image>
+
+    <StackPanel Spacing="24" Margin="24">
+      <!-- Overview Header -->
+      <Border Classes="premium-card-elevated premium-accent-left">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="page-title" Text="Dashboard â€“ Ãœbersicht"/>
+          <TextBlock Classes="page-subtitle"
+                     Text="Schnellstatus deiner lokalen Pflanzenanalysen. Alle Daten bleiben auf diesem GerÃ¤t."/>
+        </StackPanel>
+      </Border>
+
+      <!-- Plant Health Gauge (Circular - IMG_07) -->
+      <Border Classes="premium-card-elevated premium-accent-emerald">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Pflanzen-Wohlbefinden"/>
+          <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Outer Ring (Gold) -->
+            <Border Width="240" Height="240" CornerRadius="120"
+                    BorderBrush="{StaticResource Brush.Gold}"
+                    BorderThickness="8"
+                    Background="Transparent">
+              <Border.RenderTransform>
+                <RotateTransform Angle="-90" CenterX="120" CenterY="120"/>
+              </Border.RenderTransform>
+              <Border.Clip>
+                <EllipseGeometry Center="120,120" RadiusX="120" RadiusY="120"/>
+              </Border.Clip>
+            </Border>
+            <!-- Progress Ring (Emerald) -->
+            <Border Width="224" Height="224" CornerRadius="112"
+                    BorderBrush="{StaticResource Brush.EmeraldAccent}"
+                    BorderThickness="8"
+                    Background="Transparent">
+              <Border.RenderTransform>
+                <RotateTransform Angle="-90" CenterX="112" CenterY="112"/>
+              </Border.RenderTransform>
+              <Border.Clip>
+                <PathGeometry Figures="M 112,0 A 112,112 0 1 1 112,224" />
+              </Border.Clip>
+            </Border>
+            <!-- Background Ring (Velvet) -->
+            <Border Width="256" Height="256" CornerRadius="128"
+                    Background="{StaticResource Brush.VelvetCard}"
+                    BorderBrush="{StaticResource Brush.CardBorder}"
+                    BorderThickness="1"/>
+            <!-- Center Content -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <TextBlock x:Name="WellbeingText" Classes="metric-value" Text="78%"/>
+              <TextBlock Classes="metric-label" Text="Wohlbefinden" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="caption"
+                     Text="Basiert auf letzter Analyse + lokalen Faktoren. 100% privat."
+                     HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Harvest Timeline (Horizontal Gold Progress - IMG_07) -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="Ernte-Timeline"/>
+          <Grid>
+            <Border Height="12" CornerRadius="6"
+                    Background="{StaticResource Brush.VelvetDark}"
+                    BorderBrush="{StaticResource Brush.CardBorder}"
+                    BorderThickness="1"/>
+            <Border Height="12" CornerRadius="6"
+                    HorizontalAlignment="Left" Width="65%"
+                    Background="{StaticResource Brush.Gold}"/>
+            <TextBlock Text="Woche 6 von 9" 
+                       Classes="caption" 
+                       HorizontalAlignment="Right" 
+                       VerticalAlignment="Bottom"
+                       Margin="0,18,0,0"
+                       Foreground="{StaticResource Brush.Gold}"/>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <TextBlock Classes="caption" Text="Aussaht: 12.06.2024"/>
+            <TextBlock Classes="caption" Text="Erwartet: 28.08.2024" Foreground="{StaticResource Brush.WarmAmber}"/>
+            <TextBlock Classes="caption" Text="Tage: 38" Foreground="{StaticResource Brush.EmeraldAccent}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Strain Cards (IMG_02/IMG_07) -->
+      <TextBlock Classes="section-header" Text="Aktive Sorten"/>
+      <WrapPanel Orientation="Horizontal" Spacing="16" x:Name="StrainCardsPanel">
+        <!-- Dynamically populated from ViewModel -->
+      </WrapPanel>
+
+      <!-- Quick Actions -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="Schnellzugriff"/>
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="premium" Content="Neue Analyse" Click="OnQuickAnalyze"
+                    ToolTip.Tip="Wechselt zur Analyse  Scan und startet Dateiauswahl."/>
+            <Button Classes="premium-secondary" Content="LIVE Scan (Beta)" Click="OnQuickLiveScan"
+                    ToolTip.Tip="Beta: simulierter Trichom-Scan auf Desktop. Echte Kamera in v0.3 Mobile."/>
+            <Button Classes="premium-secondary" Content="CannaBible Ã¶ffnen" Click="OnQuickBible"
+                    ToolTip.Tip="Zum Wissensbereich wechseln."/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Reminders -->
+      <TextBlock Classes="section-header" Text="NÃ¤chste Erinnerungen"/>
+      <Border Classes="premium-card">
+        <StackPanel x:Name="RemindersPanel" Spacing="6">
+          <!-- Wird dynamisch aus DataService befÃ¼llt -->
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="caption"
+                 Text="Grow-Room-Status wird hier mitgeladen. Wechsle zu Planung fÃ¼r vollstÃ¤ndige Multi-Plant Verwaltung."
+                 Margin="0,8,0,0"/>
+
+      <TextBlock Classes="privacy-note"
+                 Text="Hinweis: Alles 100% lokal. Keine Cloud, keine Telemetrie."/>
+    </StackPanel>
+  </Grid>
+</UserControl>

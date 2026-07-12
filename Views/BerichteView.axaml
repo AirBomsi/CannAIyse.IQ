@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="CannAlyse.Client.Views.BerichteView">
+  <Grid>
+    <Border Background="{StaticResource Brush.VelvetTexture}" />
+    
+    <StackPanel Spacing="24" Margin="24">
+      <!-- Header -->
+      <Border Classes="premium-card-elevated premium-accent-left">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="page-title" Text="Berichte  Community"/>
+          <TextBlock Classes="page-subtitle"
+                     Text="Lokaler Berichtsgenerator + echter Export (JSON/TXT). Anonymisierte Snippets bleiben lokal."/>
+        </StackPanel>
+      </Border>
+
+      <!-- Report Generator -->
+      <Border Classes="premium-card-elevated premium-accent-left">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Bericht generieren"/>
+          
+          <Button Classes="premium" Content="VollstÃ¤ndigen Bericht erstellen" Click="OnGenerateReport"
+                  ToolTip.Tip="Erstellt detaillierten lokalen Bericht mit allen Analyse-Daten. Bleibt auf dem GerÃ¤t."/>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="premium-secondary" Content="Anonym teilen (lokal)" Click="OnShareAnonymous"
+                    ToolTip.Tip="Exportiert anonymisierte Kriterien-Snippet lokal (fÃ¼r manuelles Teilen). Bleibt auf dem GerÃ¤t. Kein Fake-Demo (Beispiel-Feed lokal)."/>
+            <Button Classes="premium-secondary" Content="Share-Link (lokal)" Click="OnShareLink"
+                    ToolTip.Tip="Erzeugt einen lokalen Link/Export (keine echte Cloud)."/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Confidential Stamp (IMG_04) -->
+      <Border Classes="premium-card premium-accent-left" HorizontalAlignment="Center" MaxWidth="500">
+        <StackPanel Spacing="12">
+          <Border Background="{StaticResource Brush.VelvetDark}" CornerRadius="8" Padding="16">
+            <Grid>
+              <!-- Confidential Stamp -->
+              <TextBlock Text="CONFIDENTIAL" FontSize="48" FontWeight="Bold" 
+                         Foreground="#E04040" Opacity="0.15" 
+                         HorizontalAlignment="Center" VerticalAlignment="Center"
+                         RenderTransformOrigin="0.5,0.5">
+                <TextBlock.RenderTransform>
+                  <RotateTransform Angle="-15"/>
+                </TextBlock.RenderTransform>
+              </TextBlock>
+              <StackPanel Spacing="8" HorizontalAlignment="Center">
+                <TextBlock Text="CannAlyse.io Bericht" Classes="page-title" FontSize="20"/>
+                <TextBlock Text="Generiert: {DATE}" Classes="caption" Foreground="{StaticResource Brush.TextMuted}" x:Name="ReportDate"/>
+                <TextBlock Text="Nur fÃ¼r interne Verwendung" Classes="caption" Foreground="{StaticResource Brush.WarmAmber}"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- Privacy Shield (IMG_04) -->
+      <Border Classes="premium-card premium-accent-emerald" HorizontalAlignment="Center" MaxWidth="500">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="Privacy Shield" HorizontalAlignment="Center"/>
+          <Border Width="120" Height="120" CornerRadius="60"
+                  BorderBrush="{StaticResource Brush.EmeraldAccent}" BorderThickness="4"
+                  Background="{StaticResource Brush.VelvetCard}" HorizontalAlignment="Center">
+            <Border.Effect>
+              <DropShadowEffect BlurRadius="24" Color="#1B9D2F" Opacity="0.3" Direction="270" ShadowDepth="4"/>
+            </Border.Effect>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="4">
+              <TextBlock Text="ðŸ›¡" FontSize="32"/>
+              <TextBlock Text="100% LOKAL" Classes="metric-label" Foreground="{StaticResource Brush.EmeraldAccent}"/>
+              <TextBlock Text="Keine Cloud" Classes="caption" Foreground="{StaticResource Brush.TextMuted}" FontSize="9"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- Community Feed (IMG_04) -->
+      <TextBlock Classes="section-header" Text="Anonymer Community-Feed"/>
+      <Border Classes="premium-card">
+        <StackPanel x:Name="FeedPanel" Spacing="8">
+          <Border Classes="premium-badge-emerald" HorizontalAlignment="Left">
+            <TextBlock Text="Strain X: 17.5% THC, 5w, weiblich â€“ 12 Ã¤hnliche EintrÃ¤ge" TextWrapping="Wrap" MaxWidth="500"/>
+          </Border>
+          <Border Classes="premium-badge" HorizontalAlignment="Left">
+            <TextBlock Text="Ernte-Erfolg: 92g @ 6w â€“ Trichome 65% milchig" TextWrapping="Wrap" MaxWidth="500"/>
+          </Border>
+          <Border Classes="premium-badge-emerald" HorizontalAlignment="Left">
+            <TextBlock Text="Blue Dream: 22% THC, Woche 8 â€“ Ernte in 4 Tagen" TextWrapping="Wrap" MaxWidth="500"/>
+          </Border>
+          <TextBlock Classes="caption"
+                     Text="Beispiel-Feed (lokal) â€“ wird aus anonymen Kriterien gefÃ¼llt. Keine persÃ¶nlichen Daten. Alle EintrÃ¤ge lokal simuliert/lÃ¶schbar."
+                     Margin="0,12,0,0"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Export History / Chart Placeholder -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="Export-Historie"/>
+          <Border Classes="premium-inset" Height="200">
+            <Grid>
+              <!-- Chart placeholder with gold line -->
+              <Path Stroke="{StaticResource Brush.Gold}" StrokeThickness="2.5" Fill="None"
+                    Data="M 20,180 L 80,140 L 140,160 L 200,100 L 260,120 L 320,80 L 380,110 L 440,60 L 500,90 L 560,40"
+                    StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+              <Path Stroke="{StaticResource Brush.EmeraldAccent}" StrokeThickness="1.5" Fill="None"
+                    Data="M 20,180 L 560,40"
+                    StrokeDashArray="4,4" Opacity="0.3"/>
+            </Grid>
+          </Border>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <Border Classes="premium-badge" MinWidth="100">
+              <TextBlock Text="7 Exporte" Classes="badge-text" TextAlignment="Center"/>
+            </Border>
+            <Border Classes="premium-badge-emerald" MinWidth="100">
+              <TextBlock Text="2.3 MB" Classes="badge-text" TextAlignment="Center"/>
+            </Border>
+            <Border Classes="premium-badge-warning" MinWidth="100">
+              <TextBlock Text="Letztes: Heute" Classes="badge-text" TextAlignment="Center"/>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="privacy-note"
+                 Text="Privat-Hinweis: Nur freiwillig und vollstÃ¤ndig anonymisierte Kriterien werden je geteilt. Bilder niemals."
+                 TextWrapping="Wrap"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

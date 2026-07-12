@@ -1,0 +1,185 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="CannAlyse.Client.Views.AnalyseView">
+  <Grid>
+    <Border Background="{StaticResource Brush.VelvetTexture}" />
+    
+    <StackPanel Spacing="24" Margin="24">
+      <!-- Header -->
+      <Border Classes="premium-card-elevated premium-accent-left">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="page-title" Text="Analyse &amp; Scan"/>
+          <TextBlock Classes="page-subtitle"
+                     Text="Lade ein Pflanzenfoto (lokal). Analyse lÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤uft 100% auf deinem GerÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤t. Keine Daten verlassen den PC."/>
+        </StackPanel>
+      </Border>
+
+      <!-- Workflow Steps (IMG_08) -->
+      <Border Classes="premium-card premium-accent-emerald">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="Workflow"/>
+          <StackPanel Orientation="Horizontal" Spacing="8" x:Name="WorkflowSteps">
+            <Border Classes="premium-badge" x:Name="Step1">
+              <TextBlock Text="1. Upload" Classes="badge-text"/>
+            </Border>
+            <Border Classes="premium-badge" x:Name="Step2">
+              <TextBlock Text="2. Scan" Classes="badge-text"/>
+            </Border>
+            <Border Classes="premium-badge" x:Name="Step3">
+              <TextBlock Text="3. Analyse" Classes="badge-text"/>
+            </Border>
+            <Border Classes="premium-badge" x:Name="Step4">
+              <TextBlock Text="4. KI" Classes="badge-text"/>
+            </Border>
+            <Border Classes="premium-badge" x:Name="Step5">
+              <TextBlock Text="5. Ergebnis" Classes="badge-text"/>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- File Picker + Preview -->
+      <Border Classes="premium-card">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Bildauswahl"/>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="premium-secondary" Content="Bild auswÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤hlen (Datei-Picker)" Click="OnPickImageClick"
+                    ToolTip.Tip="WÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤hlt ein lokales Foto aus. Das Bild wird nur temporÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤r fÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼r die Analyse geladen ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ keine dauerhafte Speicherung. Privat: Datei bleibt auf deinem GerÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤t."/>
+            <TextBlock x:Name="SelectedImagePath" Classes="caption" Text="Kein Bild ausgewÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤hlt" VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <!-- Drag  Drop Zone (IMG_08) -->
+          <Border x:Name="DropZone" Classes="premium-inset" 
+                  HorizontalAlignment="Center" Margin="0,12"
+                  AllowDrop="True" Drop="OnDropZoneDrop" DragEnter="OnDropZoneEnter" DragLeave="OnDropZoneLeave"
+                  BorderBrush="{StaticResource Brush.Gold}" BorderThickness="2" BorderDashArray="8,4" CornerRadius="16"
+                  MinWidth="400" MinHeight="200">
+            <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock Text="ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡" FontSize="32" Foreground="{StaticResource Brush.Gold}"/>
+              <TextBlock Text="Bild hierher ziehen" Classes="metric-label" Foreground="{StaticResource Brush.Gold}"/>
+              <TextBlock Text="oder klicken zum AuswÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤hlen" Classes="caption" Foreground="{StaticResource Brush.TextMuted}"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Image Preview -->
+          <Border x:Name="PreviewBorder" Classes="premium-inset" HorizontalAlignment="Center" Margin="0,12" IsVisible="False"
+                  BorderBrush="{StaticResource Brush.Gold}" BorderThickness="2" CornerRadius="12">
+            <Image x:Name="ImagePreview" Width="480" Height="320" Stretch="Uniform"
+                   ToolTip.Tip="Vorschau des ausgewÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤hlten lokalen Bilds. Wird nur client-seitig gerendert." />
+          </Border>
+
+          <!-- Trichome Scan Results (IMG_08) -->
+          <Border x:Name="TrichomeResults" Classes="premium-card premium-accent-emerald" IsVisible="False" Margin="0,12,0,0">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="section-header" Text="Trichome-Scan (Live)"/>
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <Border Classes="premium-badge-emerald">
+                  <TextBlock Text="55% Milky" Classes="badge-text"/>
+                </Border>
+                <Border Classes="premium-badge-warning">
+                  <TextBlock Text="18% Amber" Classes="badge-text"/>
+                </Border>
+                <Border Classes="premium-badge">
+                  <TextBlock Text="27% Clear" Classes="badge-text"/>
+                </Border>
+              </StackPanel>
+              <ProgressBar Classes="premium" Minimum="0" Maximum="100" Value="73" Height="10"/>
+              <TextBlock Classes="caption" Text="Ernte-Fenster: Optimal in 3-5 Tagen" Foreground="{StaticResource Brush.WarmAmber}"/>
+            </StackPanel>
+          </Border>
+
+          <!-- AI Analysis Progress (IMG_08) -->
+          <Border x:Name="AIAnalysisProgress" Classes="premium-card premium-accent-left" IsVisible="False" Margin="0,12,0,0">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="section-header" Text="KI-Analyse lÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤uft..."/>
+              <ProgressBar Classes="premium" x:Name="AIProgressBar" Minimum="0" Maximum="100" Value="0" Height="10" IsIndeterminate="True"/>
+              <TextBlock x:Name="AIStatusText" Classes="caption" Text="Initialisiere lokales Modell..." Foreground="{StaticResource Brush.TextSecondary}"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Action Buttons -->
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button x:Name="AnalyzeButton" Classes="premium" Content="Analysieren (lokale KI)" Click="OnAnalyzeClick"
+                    ToolTip.Tip="Startet echte lokale KI-Analyse via Ollama (wenn verfÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼gbar) oder Fallback (lokal simuliert). Verarbeitet Bild zu Base64 lokal und sendet nur an localhost:11434. Kein Fake-Pfad bei fehlendem Bild."/>
+            <Button Classes="premium-secondary" Content="LIVE Trichom-Scan (Beta)" Click="OnLiveTrichomClick"
+                    ToolTip.Tip="Beta auf Desktop: lokal simulierte Trichom-SchÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤tzung. Echte Kamera kommt mit Smartphone-Port (v0.3)."/>
+            <Button Classes="premium-secondary" Content="Geschlecht + ALARM" Click="OnGenderAlarmClick"
+                    ToolTip.Tip="Sofort-Erkennung + starker visueller/akustischer Alarm bei mÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¤nnlich."/>
+          </StackPanel>
+
+          <TextBlock x:Name="AnalysisStatus" Classes="caption" Text="" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!-- Results Grid (Premium Result Cards) -->
+      <TextBlock Classes="section-header" Text="Analyse-Ergebnisse (lokal)"/>
+      <WrapPanel Orientation="Horizontal" Spacing="12" x:Name="ResultsPanel" IsVisible="False">
+        <Border Classes="premium-card premium-accent-left" MinWidth="140">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="Alter"/>
+            <TextBlock x:Name="ResAge" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Wochen"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="premium-card premium-accent-left" MinWidth="140">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="Ertrag"/>
+            <TextBlock x:Name="ResYield" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ g"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="premium-card premium-accent-left" MinWidth="140">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="THC"/>
+            <TextBlock x:Name="ResThc" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ %"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="premium-card premium-accent-left" MinWidth="140">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="Trichome"/>
+            <TextBlock x:Name="ResTrichome" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="premium-card premium-accent-left" MinWidth="140">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="Geschlecht"/>
+            <TextBlock x:Name="ResGender" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="premium-card premium-accent-left" MinWidth="140">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="Wohlbefinden"/>
+            <TextBlock x:Name="ResWellbeing" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ %"/>
+          </StackPanel>
+        </Border>
+      </WrapPanel>
+
+      <!-- Additional Criteria -->
+      <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,12,0,0" x:Name="ExtraResults" IsVisible="False">
+        <Border Classes="premium-card premium-accent-left" MinWidth="280">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="Symptome (KI-extrahiert)"/>
+            <TextBlock x:Name="ResSymptoms" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+        <Border Classes="premium-card premium-accent-left" MinWidth="240">
+          <StackPanel>
+            <TextBlock Classes="metric-label" Text="Strain-Hinweise"/>
+            <TextBlock x:Name="ResStrain" Classes="metric-value" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Recommendation -->
+      <Border x:Name="RecommendationCard" Classes="premium-card premium-accent-left" IsVisible="False">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section-header" Text="Empfehlung"/>
+          <TextBlock x:Name="ResRecommendation" Text="ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ" TextWrapping="Wrap" FontSize="13" LineHeight="1.6"/>
+        </StackPanel>
+      </Border>
+
+      <TextBlock x:Name="AnalysisSourceNote" Classes="privacy-note"
+                 Text="Hinweis: Bilder bleiben lokal. Nur extrahierte Kriterien ggf. anonym an lokale Wissens-DB."
+                 TextWrapping="Wrap"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

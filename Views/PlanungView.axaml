@@ -1,0 +1,187 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="CannAlyse.Client.Views.PlanungView">
+  <Grid>
+    <Border Background="{StaticResource Brush.VelvetTexture}" />
+    
+    <StackPanel Spacing="24" Margin="24">
+      <!-- Header -->
+      <Border Classes="premium-card-elevated premium-accent-left">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="page-title" Text="Planung  Journal"/>
+          <TextBlock Classes="page-subtitle"
+                     Text="Ernte-Kalkulator, 1W/3T-Erinnerungen und lokales Grow-Journal. 100% privat."/>
+        </StackPanel>
+      </Border>
+
+      <!-- Grow Room Floor Plan (IMG_05) -->
+      <Border Classes="premium-card-elevated premium-accent-left">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Grow-Room Grundriss"/>
+          
+          <!-- Floor Plan Visualization -->
+          <Border Classes="premium-inset" Height="300" Width="600" HorizontalAlignment="Center">
+            <Grid x:Name="FloorPlanGrid">
+              <!-- Tent Outline -->
+              <Border BorderBrush="{StaticResource Brush.Gold}" BorderThickness="2" CornerRadius="8"
+                      Width="560" Height="260" Background="Transparent"/>
+              
+              <!-- Lights -->
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0" Spacing="80">
+                <Border Width="60" Height="8" Background="{StaticResource Brush.Gold}" CornerRadius="2" ToolTip.Tip="LED 600W">
+                  <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" Color="#C9A227" Opacity="0.6" Direction="270" ShadowDepth="2"/>
+                  </Border.Effect>
+                </Border>
+                <Border Width="60" Height="8" Background="{StaticResource Brush.Gold}" CornerRadius="2" ToolTip.Tip="LED 600W">
+                  <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" Color="#C9A227" Opacity="0.6" Direction="270" ShadowDepth="2"/>
+                  </Border.Effect>
+                </Border>
+                <Border Width="60" Height="8" Background="{StaticResource Brush.Gold}" CornerRadius="2" ToolTip.Tip="LED 600W">
+                  <Border.Effect>
+                    <DropShadowEffect BlurRadius="8" Color="#C9A227" Opacity="0.6" Direction="270" ShadowDepth="2"/>
+                  </Border.Effect>
+                </Border>
+              </StackPanel>
+
+              <!-- Plant Positions -->
+              <Grid x:Name="PlantPositionsGrid" Margin="40,50,40,40">
+                <!-- Plants will be added dynamically -->
+              </Grid>
+
+              <!-- Legend -->
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,10" Spacing="16">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Border Width="12" Height="12" Background="{StaticResource Brush.Gold}" CornerRadius="2"/>
+                  <TextBlock Text="LED" Classes="caption" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Border Width="12" Height="12" Background="{StaticResource Brush.EmeraldAccent}" CornerRadius="6"/>
+                  <TextBlock Text="Pflanze" Classes="caption" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Border Width="12" Height="12" Background="{StaticResource Brush.WarmAmber}" CornerRadius="6"/>
+                  <TextBlock Text="Fan" Classes="caption" VerticalAlignment="Center"/>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBox x:Name="PlantNameBox" Width="200" Classes="premium" PlaceholderText="Name der neuen Pflanze"/>
+            <Button Classes="premium" Content="Neue Pflanze anlegen" Click="OnAddNewPlant"
+                    ToolTip.Tip="Legt neue Pflanze lokal an (JSON)."/>
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="Aktive Pflanze:" VerticalAlignment="Center" Classes="caption"/>
+            <ComboBox x:Name="PlantSelector" Width="260" Classes="premium" SelectionChanged="OnPlantSelectionChanged"
+                      ToolTip.Tip="WÃ¤hle Pflanze fÃ¼r Journal + Reminders. Alle Daten bleiben lokal."/>
+          </StackPanel>
+
+          <TextBlock Classes="metric-label" Text="Multi-Plant Ãœbersicht"/>
+          <Border Classes="premium-inset">
+            <TextBlock x:Name="GrowRoomList" Text="(wird geladen...)" Classes="caption" TextWrapping="Wrap"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- VPD Zone Gauge (IMG_05) -->
+      <Border Classes="premium-card premium-accent-emerald">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="VPD Zone (Vapor Pressure Deficit)"/>
+          <Grid Width="280" Height="160" HorizontalAlignment="Center">
+            <!-- VPD Arc Background -->
+            <Path Stroke="{StaticResource Brush.CardBorder}" StrokeThickness="12"
+                  Data="M 20,140 A 120,120 0 0 1 260,140" Fill="None" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            <!-- VPD Optimal Zone (Emerald) -->
+            <Path x:Name="VPDOptimalArc" Stroke="{StaticResource Brush.EmeraldAccent}" StrokeThickness="12"
+                  Data="M 60,120 A 120,120 0 0 1 220,120" Fill="None" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            <!-- VPD Warning Zone (Amber) -->
+            <Path x:Name="VPDWarnArc" Stroke="{StaticResource Brush.WarmAmber}" StrokeThickness="12"
+                  Data="M 20,140 A 120,120 0 0 1 60,120" Fill="None" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            <Path x:Name="VPDWarnArc2" Stroke="{StaticResource Brush.WarmAmber}" StrokeThickness="12"
+                  Data="M 220,120 A 120,120 0 0 1 260,140" Fill="None" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            <!-- VPD Danger Zone (Red) - minimal -->
+            <Path x:Name="VPDDangerArc" Stroke="#E04040" StrokeThickness="12"
+                  Data="M 20,140 A 120,120 0 0 1 40,135" Fill="None" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+            <!-- Center Value -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <TextBlock x:Name="VPDValue" Classes="metric-value" Text="1.2 kPa" HorizontalAlignment="Center"/>
+              <TextBlock Text="VPD" Classes="metric-label" HorizontalAlignment="Center" Foreground="{StaticResource Brush.EmeraldAccent}"/>
+            </StackPanel>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="24" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Border Width="12" Height="12" Background="{StaticResource Brush.EmeraldAccent}" CornerRadius="2"/>
+              <TextBlock Text="Optimal" Classes="caption" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Border Width="12" Height="12" Background="{StaticResource Brush.WarmAmber}" CornerRadius="2"/>
+              <TextBlock Text="Achtung" Classes="caption" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Border Width="12" Height="12" Background="#E04040" CornerRadius="2"/>
+              <TextBlock Text="Kritisch" Classes="caption" VerticalAlignment="Center"/>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Harvest Calculator -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Ernte-Kalkulator (1 Woche / 3 Tage Regel)"/>
+
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="GeschÃ¤tzte Tage bis Ernte:" VerticalAlignment="Center" Classes="caption"/>
+            <NumericUpDown x:Name="DaysToHarvest" Value="10" Minimum="1" Maximum="60" Width="80" Classes="premium"/>
+            <Button Classes="premium" Content="Berechnen" Click="OnCalcHarvest"
+                    ToolTip.Tip="Berechnet Reminder-Termine nach der 1W/3T-Regel (lokal)."/>
+          </StackPanel>
+
+          <Border Classes="premium-inset" Margin="0,8,0,0">
+            <TextBlock x:Name="HarvestResult" Text="Ergebnis wird hier angezeigt..." TextWrapping="Wrap"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- Reminder Setup -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="Reminders einrichten (1W/3T)"/>
+          <StackPanel Spacing="8">
+            <CheckBox x:Name="ChkWeek" Content="1 Woche vorher erinnern" IsChecked="True" Classes="premium"/>
+            <CheckBox x:Name="Chk3Days" Content="3 Tage vorher (zweimal)" IsChecked="True" Classes="premium"/>
+            <CheckBox x:Name="ChkDaily" Content="TÃ¤glich ab 1 Tag vorher + starker Ernte-Alarm" IsChecked="True" Classes="premium"/>
+          </StackPanel>
+          <Button Classes="premium" Content="Reminder speichern (lokal)" Click="OnSaveReminder"
+                  ToolTip.Tip="Speichert echte Reminders in JSON. Werden von Timer Ã¼berwacht. Starke Alarme bei Ernte."/>
+          <TextBlock Classes="caption" Text="Privat: Timer lÃ¤uft nur lokal. Keine Push, keine Cloud."/>
+        </StackPanel>
+      </Border>
+
+      <!-- Journal -->
+      <TextBlock Classes="section-header" Text="Lokales Plant-Journal"/>
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="12">
+          <TextBox x:Name="JournalEntry" Classes="premium" 
+                   PlaceholderText="Neuer Eintrag: z.B. 'Tag 42: Leichte GelbfÃ¤rbung an Blattspitzen â€“ pH prÃ¼fen'" 
+                   Height="100" TextWrapping="Wrap" AcceptsReturn="True"/>
+          <Button Classes="premium" Content="Eintrag hinzufÃ¼gen" Click="OnAddJournal"
+                  ToolTip.Tip="Speichert dauerhaft in AppData JSON fÃ¼r ausgewÃ¤hlte Pflanze."/>
+
+          <TextBlock Classes="metric-label" Text="Letzte EintrÃ¤ge (aus Speicher)"/>
+          <Border Classes="premium-inset" Margin="0,8,0,0">
+            <TextBlock x:Name="JournalList" Text="(noch keine EintrÃ¤ge)" Classes="caption" TextWrapping="Wrap"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="privacy-note"
+                 Text="Privat: Alle Planungsdaten, Journal und Reminders bleiben ausschlieÃŸlich auf deinem Rechner (AppData/CannAlyse)."
+                 TextWrapping="Wrap"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

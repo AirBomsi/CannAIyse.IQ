@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:CannAlyse.Client.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="720"
+        x:Class="CannAlyse.Client.MainWindow"
+        Title="CannAlyse.io - Lokale Pflanzen-KI"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.DataContext>
+    <vm:MainViewModel />
+  </Window.DataContext>
+
+  <Grid x:DataType="vm:MainViewModel" RowDefinitions="Auto,*,Auto">
+    <Border Grid.Row="0" Classes="premium-header">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+          <Image Source="avares://CannAlyse.Client/Assets/logos/logo-main-48.png"
+                 Width="48" Height="48"
+                 Stretch="Uniform"
+                 VerticalAlignment="Center"
+                 ToolTip.Tip="CannAlyse.io - Premium botanical analysis"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="CannAlyse.io" Classes="brand-title"/>
+            <TextBlock Text="{Binding PrivacyStatus}" Classes="brand-sub"/>
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="16,0">
+          <TextBox x:Name="GlobalSearchBox" Width="280" Classes="premium"
+                   PlaceholderText="Suche CannaBible, Analysen, Journal..."
+                   Text="{Binding SearchText, Mode=TwoWay}" KeyUp="OnGlobalSearchKeyUp"
+                   ToolTip.Tip="Schnellsuche Ã¼ber lokale Daten und CannaBible."/>
+          <Button Content="Suchen" Classes="premium-secondary" Padding="16,10" Click="OnGlobalSearch"
+                  ToolTip.Tip="FÃ¼hrt globale Suche aus (leitet zur CannaBible)."/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Border Classes="premium-badge" ToolTip.Tip="Privacy: 100% lokal &amp; offline.">
+            <TextBlock Text="100% lokal"/>
+          </Border>
+          <Button x:Name="ThemeButton" Content="Dark" Classes="premium-ghost" Padding="12,8" Click="OnThemeToggleClick"
+                  ToolTip.Tip="Wechselt Light/Dark Theme (lokal)."/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="240,*">
+      <Border Grid.Column="0" Classes="premium-sidebar">
+        <ListBox x:Name="SidebarListBox" Classes="premium-sidebar"
+                 ItemsSource="{Binding NavItems}"
+                 SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
+                 SelectionChanged="OnSidebarSelectionChanged"
+                 ToolTip.Tip="Navigation: 6 Bereiche der lokalen Pflanzen-KI.">
+          <ListBox.ItemContainerStyle>
+            <Style Selector="ListBoxItem">
+              <Setter Property="Classes" Value="premium-sidebar-item"/>
+            </Style>
+          </ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:MainViewModel+NavItem">
+              <TextBlock Text="{Binding FullLabel}" FontSize="14"/>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+
+      <Border Grid.Column="1" Classes="premium-content">
+        <ContentControl x:Name="MainContent" Margin="16"/>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="premium-statusbar">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="StatusTextBlock" Text="{Binding StatusText}" VerticalAlignment="Center"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="16">
+          <TextBlock Text="Strg+1..6 Â· F5" Classes="caption"/>
+          <TextBlock Text="Privacy-first Â· Windows" Classes="caption"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
+

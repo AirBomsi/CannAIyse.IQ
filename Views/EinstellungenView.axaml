@@ -1,0 +1,176 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="CannAlyse.Client.Views.EinstellungenView">
+  <Grid>
+    <Border Background="{StaticResource Brush.VelvetTexture}" />
+    
+    <StackPanel Spacing="24" Margin="24">
+      <!-- Header -->
+      <Border Classes="premium-card-elevated premium-accent-left">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="page-title" Text="Einstellungen  PrivatsphÃ¤re"/>
+        </StackPanel>
+      </Border>
+
+      <!-- Anonymity Level -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="AnonymitÃ¤tsstufe"/>
+          
+          <Border Classes="premium-inset">
+            <StackPanel Spacing="8">
+              <Slider x:Name="AnonymitySlider" Minimum="0" Maximum="3" Value="1" TickFrequency="1" IsSnapToTickEnabled="True"
+                      Classes="premium" ValueChanged="OnAnonymityChanged" 
+                      ToolTip.Tip="0=Max lokal, 3=Community"/>
+              
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <Border Classes="premium-badge" MinWidth="80">
+                  <TextBlock Text="MAX LOKAL" Classes="badge-text" TextAlignment="Center" FontSize="9"/>
+                </Border>
+                <Border Classes="premium-badge-emerald" MinWidth="80">
+                  <TextBlock Text="STANDARD" Classes="badge-text" TextAlignment="Center" FontSize="9"/>
+                </Border>
+                <Border Classes="premium-badge-warning" MinWidth="80">
+                  <TextBlock Text="ANONYM" Classes="badge-text" TextAlignment="Center" FontSize="9"/>
+                </Border>
+                <Border Classes="premium-badge" MinWidth="80" BorderBrush="#E04040">
+                  <TextBlock Text="COMMUNITY" Classes="badge-text" TextAlignment="Center" FontSize="9" Foreground="#E04040"/>
+                </Border>
+              </StackPanel>
+              
+              <TextBlock x:Name="AnonymityLabel" Text="Standard (lokale KI + anonyme Wissens-DB)" Classes="metric-label" TextAlignment="Center"/>
+              
+              <TextBlock Classes="caption" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource Brush.TextMuted}">
+                0 = Maximal lokal (keine DB)#x0a;1 = Standard#x0a;2 = Mit anonymisierten BeitrÃ¤gen#x0a;3 = Volles Community-Teilen
+              </TextBlock>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <!-- Knowledge DB Contributions -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Wissens-DB BeitrÃ¤ge"/>
+          
+          <CheckBox x:Name="ContributeToggle" Content="Bilder nach Anonymisierung zur Wissens-DB beitragen (+ Free-Kontingent)"
+                    Classes="premium" Click="OnContributeChanged" 
+                    ToolTip.Tip="Nur freiwillig und anonymisiert. Keine Originalbilder."/>
+          
+          <TextBox x:Name="UsernameBox" Classes="premium" PlaceholderText="Optional: Anonymer Benutzername (nur fÃ¼r BeitrÃ¤ge)" Width="300"/>
+        </StackPanel>
+      </Border>
+
+      <!-- AI Mode Selector (IMG_09/IMG_11) -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="KI-Modus (Stoner Premium)"/>
+          
+          <StackPanel Orientation="Horizontal" Spacing="8" x:Name="AIModeButtons">
+            <Button Classes="premium-secondary" Content="Auto" Tag="Auto" Click="OnAIModeClick" Padding="20,10"/>
+            <Button Classes="premium-secondary" Content="Nur Ollama" Tag="OllamaOnly" Click="OnAIModeClick" Padding="20,10"/>
+            <Button Classes="premium-secondary" Content="Simulation" Tag="SimulationOnly" Click="OnAIModeClick" Padding="20,10"/>
+            <Button Classes="premium-secondary" Content="Aus" Tag="Off" Click="OnAIModeClick" Padding="20,10"/>
+          </StackPanel>
+          
+          <TextBlock Classes="caption" Text="Steuert, ob eine echte KI-Analyse versucht wird oder eine lokale Simulation genutzt wird."/>
+        </StackPanel>
+      </Border>
+
+      <!-- Ollama Settings (IMG_11) -->
+      <Border Classes="premium-card premium-accent-emerald">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Lokales Ollama (Vision-Modell)"/>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Host:" VerticalAlignment="Center" Classes="caption"/>
+            <TextBox x:Name="OllamaHostBox" Classes="premium" Width="280" Text="http://localhost:11434" 
+                     ToolTip.Tip="Ollama API Endpoint"/>
+          </StackPanel>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Modell:" VerticalAlignment="Center" Classes="caption"/>
+            <ComboBox x:Name="AiModelSelect" Width="280" SelectedIndex="0" Classes="premium" SelectionChanged="OnAiModelChanged">
+              <ComboBoxItem Content="qwen2.5-vl:7b (empfohlen)"/>
+              <ComboBoxItem Content="qwen3-vl:4b"/>
+              <ComboBoxItem Content="llama3.2-vision:11b"/>
+              <ComboBoxItem Content="llava:7b"/>
+            </ComboBox>
+          </StackPanel>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Temperature:" VerticalAlignment="Center" Classes="caption"/>
+            <Slider x:Name="TemperatureSlider" Minimum="0" Maximum="1" Value="0.7" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                    Width="200" Classes="premium"/>
+            <TextBlock x:Name="TemperatureValue" Text="0.7" VerticalAlignment="Center" Classes="metric-label" MinWidth="40"/>
+          </StackPanel>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <ToggleSwitch x:Name="GPUUsageToggle" Content="GPU-Nutzung" IsChecked="True" Classes="premium"/>
+            <ToggleSwitch x:Name="StreamingToggle" Content="Streaming" IsChecked="True" Classes="premium"/>
+          </StackPanel>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="premium" Content="Ollama testen" Click="OnTestOllama"
+                    ToolTip.Tip="PrÃ¼ft Erreichbarkeit von localhost:11434"/>
+            <TextBlock x:Name="OllamaStatusText" Classes="metric-label" VerticalAlignment="Center" TextWrapping="Wrap"/>
+          </StackPanel>
+          
+          <TextBlock Classes="caption" TextWrapping="Wrap" Foreground="{StaticResource Brush.TextMuted}">
+            Ollama lÃ¤uft lokal. Keine Cloud. Fallback ist lokal simuliert und wird in der Analyse gekennzeichnet.
+          </TextBlock>
+        </StackPanel>
+      </Border>
+
+      <!-- Context Length -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="section-header" Text="KontekstlÃ¤nge"/>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Max Tokens:" VerticalAlignment="Center" Classes="caption"/>
+            <ComboBox x:Name="ContextLengthSelect" Width="180" SelectedIndex="2" Classes="premium">
+              <ComboBoxItem Content="2048 (schnell)"/>
+              <ComboBoxItem Content="4096 (balanced)"/>
+              <ComboBoxItem Content="8192 (detailliert)"/>
+              <ComboBoxItem Content="16384 (max)"/>
+            </ComboBox>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Export / Delete -->
+      <Border Classes="premium-card premium-accent-left">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section-header" Text="Daten  Export"/>
+          
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Classes="premium" Content="Lokale Daten exportieren" Click="OnExportData"
+                    ToolTip.Tip="Exportiert Berichte + Journal (JSON) in lokalen Ordner."/>
+            <Button Classes="premium-secondary" Content="Alle lokalen Daten lÃ¶schen" Click="OnDeleteData"
+                    ToolTip.Tip="LÃ¶scht alle lokalen Analysen, Journal und Einstellungen (auÃŸer App selbst)."/>
+          </StackPanel>
+
+          <!-- Sample Data Management -->
+          <Border Classes="premium-inset" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Button Classes="premium-secondary" Content="Nur Beispiel-Daten lÃ¶schen" Click="OnClearSamples"
+                      ToolTip.Tip="Entfernt nur die (lokal, lÃ¶schbar) Beispiel-Pflanze + Reminders. User-Daten bleiben erhalten. Nutzt RemoveSampleData."/>
+              <Button Classes="premium-secondary" Content="Beispiel-Daten neu laden" Click="OnReloadSamples"
+                      ToolTip.Tip="LÃ¶scht alle + lÃ¤dt frische Beispiel-Pflanze (lokal simuliert). FÃ¼r Test/Reset. Nutzt ResetToSampleData + DeleteAllData."/>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="premium-badge-warning" HorizontalAlignment="Left" Margin="0,8,0,0">
+            <TextBlock Text="Hinweis: Echte JSON-Exporte + LÃ¶schung. Alle Daten nur hier (AppData). Beispiel-Daten sind explizit als '(lokal, lÃ¶schbar)' markiert und kÃ¶nnen separat entfernt werden."
+                       TextWrapping="Wrap" MaxWidth="700"/>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Classes="privacy-note"
+                 Text="CannAlyse.io â€“ 100% lokal â€¢ Keine Telemetrie â€¢ Keine versteckten Verbindungen."
+                 TextWrapping="Wrap"/>
+    </StackPanel>
+  </Grid>
+</UserControl>

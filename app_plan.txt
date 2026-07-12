@@ -1,0 +1,29 @@
+# CannAlyse.io – Projekt-Plan (FINAL PHASE v0.2.0)
+
+**Version**: 0.2.0 (in Finalisierung) | **Plattform**: Windows-first (Avalonia .NET 9)
+**Privacy**: 100% lokal | **KI**: Ollama Vision (Fallback lokal simuliert)
+
+## Aktueller Stand
+
+Phasen 1–5 abgeschlossen (siehe erledigt.md). FINAL PHASE schließt verbleibende Lücken.
+
+### Erledigt (Basis)
+- Sidebar mit 6 Bereichen, MVVM-Vorbereitung
+- Ollama Bildanalyse (mit Fallback)
+- CannaBible: 20 Strains, 15 Symptoms
+- DataService + DPAPI, Alarme, Reminders, Export
+- Hardening: Sanitize, Validation, Sample-Management
+
+### In Arbeit (FINAL PHASE)
+- F1: LIVE-Scan ehrlich als Beta/simuliert (Mobile v0.3: echte Kamera)
+- F2: Ollama konfigurierbar (Host, Modell, Status)
+- F3: CannaBible ≥3-Kriterien nachvollziehbar
+- F4: SchemaVersion, Harvest-Scheduler 1W/3T
+- F5: Unit-Tests + Verifikation
+
+## Wichtige Hinweise
+- Bildanalyse: Ollama starten + `ollama pull qwen2.5-vl:7b` oder qwen3-vl:4b
+- LIVE Trichom-Scan: **Beta, simuliert** auf Desktop – keine echte Webcam
+- Alle Daten lokal in %APPDATA%\CannAlyse
+
+Siehe: FINALISIERUNGS_PLAN.md, AUDIT_REPORT.md, PRIVACY_AND_ARCHITECTURE.md
