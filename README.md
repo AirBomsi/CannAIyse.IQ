@@ -1,33 +1,45 @@
-# CannAIyse.IQ
+# 🍃 CannAIyse.IQ
 
 **Der intelligente Cannabis-Anbau-Assistent**
 
-Eine privacy-first, local-first .NET 9 Avalonia Desktop-Anwendung, die als langfristiger „Grow-Buddy“ fungiert.
-
-## Kernfunktionen
-- **Hochpräzise Bildanalyse**: Trichom-Erkennung (milky/amber Verhältnis), Geschlechtsbestimmung, Ertrags-Schätzung, Pflanzengesundheit
-- **Persistentes Gedächtnis**: Merkt sich deine Grows über Wochen und Monate, gibt kontextbezogene Ratschläge und Erinnerungen
-- **CannaBible**: Local-first Wissensbasis mit probabilistischem Multi-Kriterien-Matching
-- **Live-Kamera + Sprachmodus** (geplant)
-- **Privacy by Design**: Standardmäßig 100% lokal, optionale anonymisierte Cloud-Funktionen nur mit expliziter Zustimmung
-
-## Technischer Stack
-- **UI**: Avalonia UI + MVVM (CommunityToolkit.Mvvm)
-- **Analyse**: Hybrid-Ansatz (lokale ONNX-Modelle + privacy-schonender MCP/Proxy zu starken Modellen)
-- **Daten**: Lokale SQLite + DPAPI-Verschlüsselung, optionaler Supabase-MCP
-- **KI**: QwenCloud für die Entwicklung, lokale Modelle für den Echtbetrieb, Background-Agent für kontinuierliche Verbesserung
-
-## Projektstatus
-Saubere Migration der bisherigen CannAlyse-Codebasis. Der Fokus liegt jetzt auf **MCP „analysis“**, persistentem Gedächtnis und einem autonomen Background-Agenten.
-
-**Repository**: https://github.com/DEIN-BENUTZERNAME/CannAIyse.IQ (nach dem Push aktualisieren)
-
-## Entwicklung
-- Immer mit `@plan` in OpenCode beginnen
-- Strengen Plan → Build Workflow einhalten
-- Die `dotnet`-Skill für Konventionen nutzen
-
-Entwickelt mit Präzision für verantwortungsvollen Anbau.
+Eine privacy-first, local-first .NET 9 Avalonia Desktop-Anwendung, die als langfristiger „Grow-Buddy“ für den gesamten Anbauzyklus dient.
 
 ---
-*CannAIyse.IQ – Intelligenz für deinen Grow.*
+
+## ✨ Kernfunktionen
+
+| Funktion                    | Beschreibung                                      |
+|----------------------------|---------------------------------------------------|
+| **Bildanalyse**            | Trichome, Geschlecht, Ertrag, Gesundheit          |
+| **Persistentes Gedächtnis**| Merkt sich alle Grows über Wochen und Monate      |
+| **CannaBible**             | Lokale Wissensdatenbank mit Multi-Kriterien-Matching |
+| **Live-Kamera + Sprache**  | Geplant                                           |
+| **Datenschutz**            | 100 % lokal, Cloud nur mit expliziter Einwilligung |
+
+## 🖼️ Logo
+
+Das **vintage-botanische Logo** (`logo-L3-vintage-botanical.svg`) aus den Quelldaten wurde als Hauptsymbol ausgewählt und als App-Icon eingebunden.
+
+## 📁 KONZEPT
+
+Alle Konzeptbilder, Mockups, Logos und Design-Dateien befinden sich im Ordner `KONZEPT`.
+
+---
+
+## 🛠 Technischer Aufbau
+
+- **UI**: Avalonia + MVVM (CommunityToolkit.Mvvm)
+- **Analyse**: Hybrider Ansatz (lokale ONNX-Modelle + datenschutzkonformer MCP-Proxy)
+- **Daten**: Lokale SQLite + DPAPI-Verschlüsselung
+- **KI**: QwenCloud (Entwicklung) + lokale Modelle (Betrieb) + Hintergrund-Agent
+
+## 🚀 Entwicklung
+
+- Immer mit `@plan` in OpenCode beginnen
+- Strenger Plan → Build Workflow
+- Alles konsequent auf **Deutsch**
+
+---
+
+**CannAIyse.IQ – Intelligenz für deinen Grow.**  
+*Alles auf Deutsch. Alles lokal. Alles für den Anbauer.*
